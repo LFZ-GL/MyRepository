@@ -1,0 +1,26 @@
+cat > .gitignore <<'EOF'
+# Build
+/build/
+/cmake-build-*/
+
+# Compiled files
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.out
+
+# Debug
+core
+core.*
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# System
+.DS_Store
+Thumbs.db
+EOF
