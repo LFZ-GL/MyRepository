@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/luiz/Developer/Projects/MyEngine/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

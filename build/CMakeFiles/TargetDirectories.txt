@@ -1,4 +1,0 @@
-/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/glad.dir
-/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir
-/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/edit_cache.dir
-/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/rebuild_cache.dir
