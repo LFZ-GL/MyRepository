@@ -2,85 +2,38 @@
 
 #include <GLFW/glfw3.h>
 
-#include <iostream>
-
-// Configuración de la ventana
-const unsigned int SCR_WIDTH = 800;
-const unsigned int SCR_HEIGHT = 600;
-
-void framebuffer_size_callback(GLFWwindow *window, int width, int height);
-void processInput(GLFWwindow *window);
+#include "MyEngine/Platform/Window.h"
+#include "MyEngine/Renderer/GpuMesh.h"
+#include "MyEngine/Renderer/Mesh.h"
+#include "MyEngine/Renderer/Renderer.h"
 
 int main() {
-  // 1. Inicializar GLFW
-  if (!glfwInit()) {
-    std::cerr << "Failed to initialize GLFW" << std::endl;
-    return -1;
-  }
 
-  // 2. Configurar OpenGL
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
-  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+  std::vector<Vertex> vertices = {// Posición                 // Color
+                                  {{-0.5f, -0.5f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+                                  {{0.5f, -0.5f, 0.0f}, {0.0f, 1.0f, 0.0f}},
+                                  {{0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}},
+                                  {{-0.5f, 0.5f, 0.0f}, {1.0f, 1.0f, 0.0f}}};
+  std::vector<unsigned int> indices = {0, 1, 2, 2, 3, 0};
 
-  // 3. Crear ventana
-  GLFWwindow *window =
-      glfwCreateWindow(SCR_WIDTH, SCR_HEIGHT, "MyEngine", nullptr, nullptr);
+  Window window(800, 600, "Test");
 
-  if (window == nullptr) {
-    std::cerr << "Failed to create GLFW window" << std::endl;
-    glfwTerminate();
-    return -1;
-  }
+  Shader shader("resources/shaders/basic/vertexShader.vs",
+                "resources/shaders/basic/fragmentShader.fs");
 
-  // 4. Activar el contexto OpenGL
-  glfwMakeContextCurrent(window);
+  Mesh mesh(vertices, indices);
+  GpuMesh gpMesh(mesh);
+  Renderer render(shader, gpMesh);
 
-  // 5. Inicializar GLAD
-  if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) {
-    std::cerr << "Failed to initialize GLAD" << std::endl;
-    glfwDestroyWindow(window);
-    glfwTerminate();
-    return -1;
-  }
-
-  // 6. Configurar viewport
-  glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-
-  int width, height;
-  glfwGetFramebufferSize(window, &width, &height);
-  glViewport(0, 0, width, height);
-
-  // Comprobar OpenGL y GPU
-  std::cout << "OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
-
-  std::cout << "GPU Renderer: " << glGetString(GL_RENDERER) << std::endl;
-
-  // 7. Bucle principal
-  while (!glfwWindowShouldClose(window)) {
-    processInput(window);
-
-    // Renderizado
+  while (!window.shouldClose()) {
+    window.pollEvents();
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    glfwSwapBuffers(window);
-    glfwPollEvents();
-  }
+    render.draw();
 
-  // 8. Liberar recursos
-  glfwDestroyWindow(window);
-  glfwTerminate();
+    window.swapBuffers();
+  }
 
   return 0;
-}
-
-void processInput(GLFWwindow *window) {
-  if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-    glfwSetWindowShouldClose(window, true);
-  }
-}
-
-void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
-  glViewport(0, 0, width, height);
 }

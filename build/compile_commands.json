@@ -1,7 +1,43 @@
 [
 {
   "directory": "/home/luiz/Developer/Projects/MyEngine/build",
-  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/main.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/main.cpp",
+  "command": "/usr/lib64/ccache/cc -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -o CMakeFiles/glad.dir/third_party/glad/src/gl.c.o -c /home/luiz/Developer/Projects/MyEngine/third_party/glad/src/gl.c",
+  "file": "/home/luiz/Developer/Projects/MyEngine/third_party/glad/src/gl.c",
+  "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/glad.dir/third_party/glad/src/gl.c.o"
+},
+{
+  "directory": "/home/luiz/Developer/Projects/MyEngine/build",
+  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/include -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/Platform/Window.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/Platform/Window.cpp",
+  "file": "/home/luiz/Developer/Projects/MyEngine/src/Platform/Window.cpp",
+  "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir/src/Platform/Window.cpp.o"
+},
+{
+  "directory": "/home/luiz/Developer/Projects/MyEngine/build",
+  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/include -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/Renderer/GpuMesh.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/Renderer/GpuMesh.cpp",
+  "file": "/home/luiz/Developer/Projects/MyEngine/src/Renderer/GpuMesh.cpp",
+  "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir/src/Renderer/GpuMesh.cpp.o"
+},
+{
+  "directory": "/home/luiz/Developer/Projects/MyEngine/build",
+  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/include -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/Renderer/Mesh.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/Renderer/Mesh.cpp",
+  "file": "/home/luiz/Developer/Projects/MyEngine/src/Renderer/Mesh.cpp",
+  "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir/src/Renderer/Mesh.cpp.o"
+},
+{
+  "directory": "/home/luiz/Developer/Projects/MyEngine/build",
+  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/include -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/Renderer/Renderer.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/Renderer/Renderer.cpp",
+  "file": "/home/luiz/Developer/Projects/MyEngine/src/Renderer/Renderer.cpp",
+  "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir/src/Renderer/Renderer.cpp.o"
+},
+{
+  "directory": "/home/luiz/Developer/Projects/MyEngine/build",
+  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/include -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/Renderer/Shader.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/Renderer/Shader.cpp",
+  "file": "/home/luiz/Developer/Projects/MyEngine/src/Renderer/Shader.cpp",
+  "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir/src/Renderer/Shader.cpp.o"
+},
+{
+  "directory": "/home/luiz/Developer/Projects/MyEngine/build",
+  "command": "/usr/bin/c++ -I/home/luiz/Developer/Projects/MyEngine/include -I/home/luiz/Developer/Projects/MyEngine/third_party/glad/include -std=c++20 -o CMakeFiles/MyEngine.dir/src/main.cpp.o -c /home/luiz/Developer/Projects/MyEngine/src/main.cpp",
   "file": "/home/luiz/Developer/Projects/MyEngine/src/main.cpp",
   "output": "/home/luiz/Developer/Projects/MyEngine/build/CMakeFiles/MyEngine.dir/src/main.cpp.o"
 }
